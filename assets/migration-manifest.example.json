@@ -1,0 +1,34 @@
+{
+  "source_platform": "wordpress",
+  "target_platform": "sanity",
+  "mappings": [
+    {
+      "source_type": "post",
+      "target_type": "article",
+      "source_id": "post-101",
+      "fields": {
+        "post_title": "title",
+        "post_content": "body"
+      },
+      "id_strategy": "preserve_with_prefix",
+      "skipped_fields": [
+        {"field": "post_content_filtered", "reason": "由 Portable Text 转换从 post_content 重建"}
+      ]
+    }
+  ],
+  "reconciliation": [
+    {
+      "type": "post",
+      "source_count": 120,
+      "target_count": 118,
+      "skipped": 2,
+      "reference_check": "无悬空引用，反向关系 118/118 可用"
+    }
+  ],
+  "cutover": {
+    "status": "ready",
+    "validation_evidence": "数量/字段/引用/资产/重定向五类对账报告 2026-12-06",
+    "rollback_plan": "保留源站只读备份 30 天；错误率 > 1% 回切旧 DNS",
+    "redirect_map": ["/2024/old-post → /article/post-101"]
+  }
+}

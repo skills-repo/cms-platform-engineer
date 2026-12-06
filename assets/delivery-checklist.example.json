@@ -1,0 +1,19 @@
+{
+  "change_summary": "新增 article 文档类型与 portable-text 富文本字段；Webflow 同步更新 hero 组件",
+  "mapping": [
+    {"source": "post.title", "target": "article.title"},
+    {"source": "post.content", "target": "article.body(portable text)"}
+  ],
+  "validation_evidence": "数量/字段/引用/资产/重定向五类对账全部通过（见 migration_gate 输出）",
+  "rollback_plan": "保留源站只读备份与旧 DNS 30 天；触发条件：关键页 404 或错误率 > 1%",
+  "known_unknowns": [
+    "旧版短代码 [gallery] 未迁移，需人工补图",
+    "Webflow 组件在线上主题的版本待确认"
+  ],
+  "verifications": {
+    "validate": "schema lint + block.json 字段校验 PASS",
+    "verify": "目标 API 回读 118/118 条字段一致",
+    "test": "真实 wp-env 与 Sanity Studio 环境插入/发布/前台回读 PASS"
+  },
+  "status": "ready"
+}
